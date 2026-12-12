@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#111318"
+    android:gravity="center_vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="AYO ROLEPLAY"
+        android:textColor="#FACC15"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Menghubungkan ke server..."
+        android:textColor="#A1A1AA"
+        android:textSize="13sp"
+        android:layout_marginBottom="24dp" />
+
+    <EditText
+        android:id="@+id/etNick"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="Nickname UCP (contoh: ristut)"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#71717A"
+        android:background="#181B21"
+        android:paddingHorizontal="14dp"
+        android:layout_marginBottom="14dp" />
+
+    <Spinner
+        android:id="@+id/spDataMode"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="#181B21"
+        android:layout_marginBottom="20dp" />
+
+    <Button
+        android:id="@+id/btnPlay"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="PLAY NOW"
+        android:textStyle="bold"
+        android:textColor="#090A0D"
+        android:backgroundTint="#FACC15" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:visibility="gone"
+        android:max="100" />
+</LinearLayout>

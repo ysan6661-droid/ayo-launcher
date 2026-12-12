@@ -1,0 +1,9 @@
+{
+  "server_name": "Ayo Roleplay",
+  "server_ip": "127.0.0.1",
+  "server_port": 7777,
+  "discord_url": "https://discord.gg/hypeshadow",
+  "mods_lite_url": "https://raw.githubusercontent.com/ysan6661-droid/ayo-launcher/main/mods/skyline_r34.rar",
+  "mods_sound_url": "https://raw.githubusercontent.com/ysan6661-droid/ayo-launcher/main/mods/skyline_r34_sound.rar",
+  "mods_skin_url": "https://raw.githubusercontent.com/ysan6661-droid/ayo-launcher/main/mods/skin_fivem_unbreakable.zip"
+}
