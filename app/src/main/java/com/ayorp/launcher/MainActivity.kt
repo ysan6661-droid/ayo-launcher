@@ -27,6 +27,8 @@ class MainActivity : AppCompatActivity() {
     private var serverIp = "127.0.0.1"
     private var serverPort = 7777
     private var modsLiteUrl = ""
+    private var dataLiteUrl = ""
+    private var dataFullUrl = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,7 +55,12 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "Masukkan Nickname UCP!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            startSyncAndLaunch(nick)
+            val dataFlag = File(getExternalFilesDir(null), "data_installed.flag")
+            if (!dataFlag.exists()) {
+                showDownloadDataPopup(nick, dataFlag)
+            } else {
+                startSyncAndLaunch(nick, null)
+            }
         }
     }
 
@@ -65,6 +72,8 @@ class MainActivity : AppCompatActivity() {
                 serverIp = obj.optString("server_ip", serverIp)
                 serverPort = obj.optInt("server_port", serverPort)
                 modsLiteUrl = obj.optString("mods_lite_url", "")
+                dataLiteUrl = obj.optString("data_lite_url", "")
+                dataFullUrl = obj.optString("data_full_url", "")
                 runOnUiThread {
                     tvStatus.text = "Server Online • $serverIp:$serverPort"
                 }
@@ -76,14 +85,46 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun startSyncAndLaunch(nick: String) {
+    private fun showDownloadDataPopup(nick: String, dataFlag: File) {
+        val options = arrayOf(
+            "Download Lite Data (~900 MB)",
+            "Download Full Data (~2.0 GB)",
+            "Sudah Punya Data (Sync Mod Saja)"
+        )
+        androidx.appcompat.app.AlertDialog.Builder(this)
+            .setTitle("Data GTA SA Belum Terpasang")
+            .setItems(options) { _, which ->
+                when (which) {
+                    0 -> startSyncAndLaunch(nick, dataLiteUrl, dataFlag)
+                    1 -> startSyncAndLaunch(nick, dataFullUrl, dataFlag)
+                    2 -> {
+                        dataFlag.writeText("ok")
+                        startSyncAndLaunch(nick, null, dataFlag)
+                    }
+                }
+            }
+            .setNegativeButton("Batal", null)
+            .show()
+    }
+
+    private fun startSyncAndLaunch(nick: String, dataUrl: String? = null, dataFlag: File? = null) {
         btnPlay.isEnabled = false
         progressBar.visibility = View.VISIBLE
         progressBar.progress = 0
-        tvStatus.text = "Menyiapkan file mod..."
+        tvStatus.text = "Menyiapkan file..."
 
         thread {
             try {
+                if (!dataUrl.isNullOrEmpty() && dataUrl.startsWith("http")) {
+                    val dataFile = File(getExternalFilesDir(null), "gtasa_data.zip")
+                    downloadFile(dataUrl, dataFile) { pct ->
+                        runOnUiThread {
+                            progressBar.progress = pct
+                            tvStatus.text = "Mengunduh Data GTA SA... $pct%"
+                        }
+                    }
+                    dataFlag?.writeText("ok")
+                }
                 if (modsLiteUrl.isNotEmpty() && modsLiteUrl.startsWith("http")) {
                     val outFile = File(getExternalFilesDir(null), "mods_pack.zip")
                     downloadFile(modsLiteUrl, outFile) { pct ->
